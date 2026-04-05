@@ -1,6 +1,6 @@
 # Museum Planning Tool — Vision, Stack & Next Revisions
 
-**Everything for this prototype lives in one place:** `~/Projects/museum-planning` — the Next.js app, **`museum-planning-tool-vision.md`** (this file), and the optional **single-file** demo at **`public/museum-planning-poc.html`** (open via the dev server at `/museum-planning-poc.html` or double-click the file).
+**Everything for this prototype lives in one place:** `~/Projects/museum-planning` — the Next.js app and **`museum-planning-tool-vision.md`** (this file).
 
 Working document for **Mark Walhimer** — product intent, **museology-first** architecture, what is built in this repo today, and a **revision checklist** you can work through.
 
@@ -75,9 +75,8 @@ Later (optional): LLM assist, richer diagrams (e.g. React Flow), imported glTF s
 | Main editor UI | `src/components/museum-plan-app.tsx` |
 | 3D sketch | `src/components/museum-scene-3d.tsx` |
 | App entry | `src/app/page.tsx` |
-| Single-file PoC (no Node) | `public/museum-planning-poc.html` |
 
-**Run locally:** `npm run dev` → [http://localhost:3000](http://localhost:3000) — main app at `/`, legacy HTML PoC at [/museum-planning-poc.html](http://localhost:3000/museum-planning-poc.html).
+**Run locally:** `npm install` once, then `npm run dev` → [http://localhost:3000](http://localhost:3000). See **`README.md`** in this repo for the full path.
 
 ---
 
