@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Museum Planning ? Concept PoC</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --panel: #fff;
+      --ink: #1a1a18;
+      --muted: #5c5a54;
+      --accent: #2c5f6f;
+      --accent-soft: #e8f0f2;
+      --border: #dcd8cf;
+      --radius: 8px;
+      --font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+    header {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 {
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 1.65rem;
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    header .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 52ch;
+    }
+    .banner {
+      background: var(--accent-soft);
+      border: 1px solid #c5d8de;
+      border-radius: var(--radius);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .panel h2 {
+      font-family: var(--font);
+      font-size: 1.1rem;
+      margin: 0 0 0.75rem;
+      font-weight: 600;
+    }
+    .panel p.hint {
+      margin: -0.35rem 0 0.85rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 0.45rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font: inherit;
+      background: #fff;
+    }
+    input.project-title {
+      font-family: var(--font);
+      font-size: 1.15rem;
+      padding: 0.5rem 0.6rem;
+    }
+    .tree {
+      font-size: 0.92rem;
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    .tree ul { margin: 0.35rem 0 0 0.85rem; padding-left: 0.65rem; border-left: 1px solid var(--border); list-style: none; }
+    .tree li { margin: 0.35rem 0; }
+    .tree .node-row { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+    .tree button.mini {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: #faf9f7;
+      cursor: pointer;
+    }
+    .tree button.mini:hover { background: var(--accent-soft); border-color: #a8c4cc; }
+
+    .path {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .step {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #faf9f7;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.5rem;
+      font-size: 0.88rem;
+    }
+    .step .ord {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .arrow { color: var(--muted); user-select: none; }
+
+    .full {
+      margin-top: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.45rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      font: inherit;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.primary:hover { filter: brightness(1.05); }
+    button.ghost {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      font: inherit;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.ghost:hover { background: #faf9f7; }
+    #json-out {
+      display: none;
+      margin-top: 1rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.75rem;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 1rem;
+      border-radius: var(--radius);
+      overflow: auto;
+      max-height: 280px;
+    }
+    #json-out.visible { display: block; }
+    footer {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Museum planning ù proof of concept</h1>
+      <p class="sub">Self-contained demo: interpretive hierarchy, visitor path order, exhibit typologies, and dwell times. No server; data lives in this page. Not CAD and not construction documentation.</p>
+    </header>
+
+    <div class="banner">
+      Conceptual planning only. Replace or extend this with a real stack (e.g. TypeScript, Next.js, PostgreSQL) when you move beyond a browser sketch.
+    </div>
+
+    <div class="panel" style="margin-bottom: 1rem;">
+      <label for="project-title">Project</label>
+      <input type="text" id="project-title" class="project-title" />
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>Interpretive hierarchy</h2>
+        <p class="hint">Big idea ? themes ? threads (editable labels).</p>
+        <div id="hierarchy-root"></div>
+      </div>
+      <div class="panel">
+        <h2>Visitor path</h2>
+        <p class="hint">Sequence through zones (reorder with ? ?).</p>
+        <div id="path-container" class="path"></div>
+      </div>
+    </div>
+
+    <div class="panel full">
+      <h2>Exhibits</h2>
+      <p class="hint">Typology and dwell time support budgeting and narrative pacing.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Working title</th>
+            <th>Typology</th>
+            <th>Dwell (min)</th>
+            <th>Linked zone</th>
+          </tr>
+        </thead>
+        <tbody id="exhibit-rows"></tbody>
+      </table>
+      <div class="actions">
+        <button type="button" class="ghost" id="btn-add-exhibit">Add exhibit</button>
+        <button type="button" class="primary" id="btn-export">Show data model (JSON)</button>
+        <button type="button" class="ghost" id="btn-hide-json" style="display:none">Hide JSON</button>
+      </div>
+      <pre id="json-out"></pre>
+    </div>
+
+    <footer>
+      Open <code>index.html</code> in a browser. All state is in memory; refresh resets to sample data.
+    </footer>
+  </div>
+
+  <script>
+(function () {
+  const SAMPLE = {
+    projectTitle: "Regional history ù high-tech local museum (concept)",
+    hierarchy: {
+      id: "root",
+      label: "Shared authority & many stories",
+      children: [
+        {
+          id: "t1",
+          label: "Land & first peoples",
+          children: [
+            { id: "th1", label: "Geology & watershed" },
+            { id: "th2", label: "Indigenous continuity" }
+          ]
+        },
+        {
+          id: "t2",
+          label: "Industry & migration",
+          children: [
+            { id: "th3", label: "Labor & community" }
+          ]
+        }
+      ]
+    },
+    path: [
+      { id: "z1", name: "Orientation / orientation media" },
+      { id: "z2", name: "Land & first peoples" },
+      { id: "z3", name: "Industry & migration" },
+      { id: "z4", name: "Reflection / forum" }
+    ],
+    exhibits: [
+      { id: "e1", title: "Timeline wall + artifact vitrines", typology: "mixed", dwell: 8, zoneId: "z2" },
+      { id: "e2", title: "Interactive map table", typology: "interactive", dwell: 6, zoneId: "z2" },
+      { id: "e3", title: "Oral history listening station", typology: "media", dwell: 5, zoneId: "z3" }
+    ]
+  };
+
+  const TYPOLOGIES = ["artifact", "interactive", "media", "mixed"];
+
+  let state = loadFromStorage() || JSON.parse(JSON.stringify(SAMPLE));
+
+  function saveToStorage() {
+    try {
+      localStorage.setItem("museum-planning-poc", JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  function loadFromStorage() {
+    try {
+      const raw = localStorage.getItem("museum-planning-poc");
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function el(tag, attrs, children) {
+    const n = document.createElement(tag);
+    if (attrs) Object.entries(attrs).forEach(([k, v]) => {
+      if (k === "text") n.textContent = v;
+      else if (k.startsWith("on") && typeof v === "function") n.addEventListener(k.slice(2).toLowerCase(), v);
+      else if (k === "class") n.className = v;
+      else n.setAttribute(k, v);
+    });
+    (children || []).forEach((c) => { if (c) n.appendChild(c); });
+    return n;
+  }
+
+  function renderHierarchy(node, container) {
+    container.innerHTML = "";
+    const build = (n, ul) => {
+      const li = el("li");
+      const row = el("div", { class: "node-row" });
+      const inp = el("input", { type: "text", value: n.label });
+      inp.addEventListener("input", () => { n.label = inp.value; saveToStorage(); });
+      row.appendChild(inp);
+      if (n.children && n.children.length) {
+        const addChild = el("button", { type: "button", class: "mini", text: "+ child" });
+        addChild.addEventListener("click", () => {
+          const id = "n" + Math.random().toString(36).slice(2, 8);
+          n.children.push({ id, label: "New thread" });
+          saveToStorage();
+          renderAll();
+        });
+        row.appendChild(addChild);
+      } else {
+        const addChild = el("button", { type: "button", class: "mini", text: "+ child" });
+        addChild.addEventListener("click", () => {
+          n.children = [{ id: "n" + Math.random().toString(36).slice(2, 8), label: "New thread" }];
+          saveToStorage();
+          renderAll();
+        });
+        row.appendChild(addChild);
+      }
+      li.appendChild(row);
+      if (n.children && n.children.length) {
+        const sub = el("ul");
+        n.children.forEach((ch) => build(ch, sub));
+        li.appendChild(sub);
+      }
+      ul.appendChild(li);
+    };
+    const rootUl = el("ul", { class: "tree" });
+    build(node, rootUl);
+    container.appendChild(rootUl);
+  }
+
+  function renderPath() {
+    const c = document.getElementById("path-container");
+    c.innerHTML = "";
+    state.path.forEach((step, i) => {
+      const ord = el("span", { class: "ord", text: String(i + 1) });
+      const inp = el("input", { type: "text", value: step.name });
+      inp.style.width = "min(200px, 42vw)";
+      inp.addEventListener("input", () => { step.name = inp.value; saveToStorage(); });
+      const up = el("button", { type: "button", class: "mini", text: "?" });
+      up.addEventListener("click", () => {
+        if (i === 0) return;
+        const t = state.path[i - 1];
+        state.path[i - 1] = state.path[i];
+        state.path[i] = t;
+        saveToStorage();
+        renderAll();
+      });
+      const down = el("button", { type: "button", class: "mini", text: "?" });
+      down.addEventListener("click", () => {
+        if (i === state.path.length - 1) return;
+        const t = state.path[i + 1];
+        state.path[i + 1] = state.path[i];
+        state.path[i] = t;
+        saveToStorage();
+        renderAll();
+      });
+      const step = el("span", { class: "step" });
+      step.appendChild(ord);
+      step.appendChild(inp);
+      step.appendChild(up);
+      step.appendChild(down);
+      c.appendChild(step);
+      if (i < state.path.length - 1) {
+        c.appendChild(el("span", { class: "arrow", text: "?" }));
+      }
+    });
+    const add = el("button", { type: "button", class: "mini", text: "+ zone" });
+    add.style.marginLeft = "0.25rem";
+    add.addEventListener("click", () => {
+      state.path.push({ id: "z" + Math.random().toString(36).slice(2, 8), name: "New zone" });
+      saveToStorage();
+      renderAll();
+    });
+    c.appendChild(add);
+  }
+
+  function zoneOptions() {
+    return state.path.map((z) => ({ value: z.id, label: z.name }));
+  }
+
+  function renderExhibits() {
+    const tb = document.getElementById("exhibit-rows");
+    tb.innerHTML = "";
+    const zones = zoneOptions();
+    state.exhibits.forEach((ex) => {
+      const tr = el("tr");
+      const tdTitle = el("td");
+      const inTitle = el("input", { type: "text", value: ex.title });
+      inTitle.addEventListener("input", () => { ex.title = inTitle.value; saveToStorage(); });
+      tdTitle.appendChild(inTitle);
+
+      const tdTyp = el("td");
+      const sel = el("select");
+      TYPOLOGIES.forEach((t) => {
+        const o = el("option", { value: t, text: t });
+        if (ex.typology === t) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener("change", () => { ex.typology = sel.value; saveToStorage(); });
+      tdTyp.appendChild(sel);
+
+      const tdDwell = el("td");
+      const num = el("input", { type: "number", min: "0", step: "1", value: String(ex.dwell) });
+      num.style.maxWidth = "5rem";
+      num.addEventListener("input", () => { ex.dwell = Number(num.value) || 0; saveToStorage(); });
+      tdDwell.appendChild(num);
+
+      const tdZ = el("td");
+      const zsel = el("select");
+      zones.forEach((z) => {
+        const o = el("option", { value: z.value, text: z.label });
+        if (ex.zoneId === z.value) o.selected = true;
+        zsel.appendChild(o);
+      });
+      zsel.addEventListener("change", () => { ex.zoneId = zsel.value; saveToStorage(); });
+      tdZ.appendChild(zsel);
+
+      tr.appendChild(tdTitle);
+      tr.appendChild(tdTyp);
+      tr.appendChild(tdDwell);
+      tr.appendChild(tdZ);
+      tb.appendChild(tr);
+    });
+  }
+
+  function renderAll() {
+    document.getElementById("project-title").value = state.projectTitle;
+    renderHierarchy(state.hierarchy, document.getElementById("hierarchy-root"));
+    renderPath();
+    renderExhibits();
+  }
+
+  document.getElementById("project-title").addEventListener("input", (e) => {
+    state.projectTitle = e.target.value;
+    saveToStorage();
+  });
+
+  document.getElementById("btn-add-exhibit").addEventListener("click", () => {
+    const zid = state.path[0] ? state.path[0].id : "z1";
+    state.exhibits.push({
+      id: "e" + Math.random().toString(36).slice(2, 8),
+      title: "New exhibit",
+      typology: "mixed",
+      dwell: 5,
+      zoneId: zid
+    });
+    saveToStorage();
+    renderExhibits();
+  });
+
+  const jsonOut = document.getElementById("json-out");
+  document.getElementById("btn-export").addEventListener("click", () => {
+    jsonOut.textContent = JSON.stringify(state, null, 2);
+    jsonOut.classList.add("visible");
+    document.getElementById("btn-hide-json").style.display = "inline-block";
+  });
+  document.getElementById("btn-hide-json").addEventListener("click", () => {
+    jsonOut.classList.remove("visible");
+    document.getElementById("btn-hide-json").style.display = "none";
+  });
+
+  renderAll();
+})();
+  </script>
+</body>
+</html>
