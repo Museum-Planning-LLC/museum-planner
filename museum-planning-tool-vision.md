@@ -2,6 +2,8 @@
 
 **Everything for this prototype lives in one place:** `~/Projects/museum-planning` — the Next.js app and **`museum-planning-tool-vision.md`** (this file).
 
+**MVI / consulting reference (local only):** see **`CONSULTING.md`** — maps this repo to **`~/Desktop/consulting`** (sample MVI reports, feasibility HTML, museum-school demos). Not duplicated in git as bulk files.
+
 Working document for **Mark Walhimer** — product intent, **museology-first** architecture, what is built in this repo today, and a **revision checklist** you can work through.
 
 ---
@@ -48,9 +50,12 @@ If the product is **Three.js–first**, the **scene graph** tends to take over: 
 - **Visitor path** — ordered sequence through **zones** (not only a static floor outline).
 - **Zone footprint (conceptual)** — width / depth / ceiling in **feet** for **massing**, not construction documents.
 - **Exhibits** — title, **typology**, **dwell**, **link to zone**.
+- **Local context & market** — place, optional service radius, Markdown for demographics, peer museums (e.g. IMLS / field data), visitor-centered implications.
+- **Venue-type checkboxes** — guidelines only (children’s, science center, university units, etc.).
+- **Museum Vitality Index** — optional **facility sq ft** plus Markdown for **benchmarks** so institutions of different sizes (e.g. 10,000 vs 50,000 sq ft) can be compared on shared dimensions and **what needs work**; full scoring methodology may live in a **companion repository** and link in later.
 - **Explicit labeling** — conceptual planning and communication; CDs only if a downstream process says so.
 
-Later (optional): LLM assist, richer diagrams (e.g. React Flow), imported glTF shells, collaboration, versioning.
+Later (optional): LLM assist, richer diagrams (e.g. React Flow), imported glTF shells, collaboration, versioning, **API hooks** for IMLS / Census / Vitality calculations.
 
 ---
 
@@ -73,6 +78,8 @@ Later (optional): LLM assist, richer diagrams (e.g. React Flow), imported glTF s
 | Sample plan | `src/lib/sample-plan.ts` |
 | Zone layout along path → 3D | `src/lib/zone-layout.ts` |
 | Main editor UI | `src/components/museum-plan-app.tsx` |
+| Exhibition objectives, local market, vitality index | `exhibition-objectives.tsx`, `local-market-context.tsx`, `museum-vitality-index.tsx` |
+| Venue tags | `venue-tags.ts`, `venue-tag-picker.tsx` |
 | 3D sketch | `src/components/museum-scene-3d.tsx` |
 | App entry | `src/app/page.tsx` |
 
