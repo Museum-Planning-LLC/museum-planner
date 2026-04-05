@@ -1,6 +1,20 @@
 # Museum planning
 
-Next.js app: **museology model** (TypeScript), editor UI, and a **3D massing sketch** (React Three Fiber). Plan data is stored in the **browser** (`localStorage`) until you add a backend.
+## What this is
+
+A small **website app** you run with **Node** on your computer. The browser still shows **HTML** and **CSS**, but the main UI is not hand-written `.html` files — **[Next.js](https://nextjs.org)** builds pages from **[React](https://react.dev)** components.
+
+| Piece | Role |
+|--------|------|
+| **HTML / CSS** | What the browser displays. **[Tailwind CSS](https://tailwindcss.com)** styles the UI via class names. |
+| **TypeScript** | The language used for app logic (museum plan data, forms, saving to the browser). |
+| **React** | UI library: screens are components that update when data changes. |
+| **Next.js** | Framework around React: dev server (`npm run dev`), routing, production build. |
+| **Three.js** (via [React Three Fiber](https://r3f.docs.pmnd.rs/)) | **WebGL 3D** in the browser — the simple massing sketch (boxes + markers). |
+
+**Product:** a **conceptual museum planning** tool — interpretive hierarchy, visitor path, exhibits (dwell, typology), and a rough **3D sketch** tied to that data. Plan state lives in the **browser** (`localStorage`) until you add a backend.
+
+**One line:** *Next.js + React + TypeScript + Tailwind, with Three.js for the 3D preview pane.*
 
 ## How to run it
 
