@@ -58,7 +58,7 @@ npm run lint
 | Path | Role |
 |------|------|
 | `museum-planning-tool-vision.md` | Product intent, stack, next steps |
-| `CONSULTING.md` | Map to **local** `~/Desktop/consulting` (MVI reports & prototypes — not imported here) |
+| `CONSULTING.md` | Map to **local** `~/Desktop/consulting` — MVI/MFI HTML reports, **museum directory** (30k+ US museums; live [site](https://museumplanning.github.io/museum-directory/)), **30-city** MFI prospect list, museum-school demos — not imported here; see file for paths |
 | `src/types/museum-plan.ts` | Plan / museology types |
 | `src/lib/sample-plan.ts` | Sample data |
 | `src/lib/zone-layout.ts` | Visitor path → layout for 3D |
