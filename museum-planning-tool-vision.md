@@ -148,6 +148,15 @@ Use this as a sequence you can edit and tick off.
 
 ## 9. Landscape reference (orientation only)
 
+**Planning / market data (see also `CONSULTING.md`):**
+
+- **ProPublica Nonprofit Explorer** — [projects.propublica.org/nonprofits](https://projects.propublica.org/nonprofits/) — **Form 990**–based revenue and expenses for nonprofit peers (rough **operating cost / revenue** bands).
+- **MuseumsUSA** — [museumsusa.org](https://www.museumsusa.org/) — **museum directory** by location and category (peer landscape).
+- **U.S. Census / ACS** — local **demographics** and catchment thinking.
+- **IMLS** — [imls.gov](https://www.imls.gov/) — federal museum data / universe statistics.
+
+**3D / delivery (technical):**
+
 - **Shap-E** — [github.com/openai/shap-e](https://github.com/openai/shap-e) — supplemental meshes, not core planning.
 - **Three.js** — [threejs.org](https://threejs.org/)
 - **Babylon.js** — [babylonjs.com](https://www.babylonjs.com/) — alternative web engine; same rule: **view**, not museology store.

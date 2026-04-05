@@ -58,7 +58,7 @@ npm run lint
 | Path | Role |
 |------|------|
 | `museum-planning-tool-vision.md` | Product intent, stack, next steps |
-| `CONSULTING.md` | Map to **local** `~/Desktop/consulting` — MVI/MFI HTML reports, **museum directory** (30k+ US museums; live [site](https://museumplanning.github.io/museum-directory/)), **30-city** MFI prospect list, museum-school demos — not imported here; see file for paths |
+| `CONSULTING.md` | Map to **`~/Desktop/consulting`** + **external data** for planning: [ProPublica Nonprofit Explorer](https://projects.propublica.org/nonprofits/) (990 / financial peers), [MuseumsUSA](https://www.museumsusa.org/) (directory), Census/ACS, IMLS — see file; MVI/MFI HTML, **30k** [directory](https://museumplanning.github.io/museum-directory/), **30-city** MFI list |
 | `src/types/museum-plan.ts` | Plan / museology types |
 | `src/lib/sample-plan.ts` | Sample data |
 | `src/lib/zone-layout.ts` | Visitor path → layout for 3D |

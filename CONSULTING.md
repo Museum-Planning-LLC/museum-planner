@@ -20,6 +20,19 @@ This **museum-planner** repo is the structured web app. **Methodology, sample re
 | **US museum directory (large)** | `consulting/misc/museum-directory.html` (plus `museum-directory (1).html` … copies as you iterated) | **“30,000+ US Museums”** — search by name/city, stats bar, **CSV export** (`museum-directory-export.csv`). Aligns with peer / competitive context for MVI and local market work. **Live:** [museumplanning.github.io/museum-directory](https://museumplanning.github.io/museum-directory/) (also linked from `museum-school/README.md`). |
 | **30-city prospect list (MFI)** | `consulting/misc/MFI_Prospect_List_Racial_Reconciliation_Museums.html` | Document scoped as **30 Cities** — racial reconciliation / local history museum prospects (MFI / MVI framing in the copy). Separate from the 30k national directory; useful for **comparable markets** thinking. |
 
+## External data sources (planning & benchmarks)
+
+Use these **outside** this app first (research / spreadsheets), then paste conclusions into **Local context**, **Vitality Index**, or future “indicative projections.” Nothing here is wired to APIs yet.
+
+| Source | Role | Link |
+|--------|------|------|
+| **ProPublica Nonprofit Explorer** | IRS **Form 990**–based **revenue, expenses, assets** for nonprofit museums (and peers). Good for **order-of-magnitude operating cost / revenue** bands and financial health vs similar institutions — **not** a substitute for audited statements. | [projects.propublica.org/nonprofits](https://projects.propublica.org/nonprofits/) |
+| **MuseumsUSA** | National **museum directory** (browse by location, category). Useful for **peer / competitive landscape** alongside IMLS and your own **30k directory** prototype. | [museumsusa.org](https://www.museumsusa.org/) |
+| **U.S. Census / ACS** | **Local population & demographics** (catchment, income, age) — drives realistic **visitation** and **market** thinking. | [census.gov](https://www.census.gov/) (ACS) |
+| **IMLS** | Federal museum data collections; **museum universe** / field statistics. | [imls.gov](https://www.imls.gov/) |
+
+**Division of labor (conceptual):** **Census + local radius** → who lives near the project. **MuseumsUSA + IMLS + your directory** → who else operates in the field. **ProPublica / 990** → what comparable nonprofits roughly **spend and earn**. **Your MVI/MFI methodology** → how ratios tie **catchment, visitation, sq ft, and budget** into one story (as in consulting HTML reports).
+
 ## How this repo connects
 
 - In the app, **Museum Vitality Index** stores **facility sq ft** and **Markdown notes** per project — aligned with cross-size benchmark thinking (e.g. 10k vs 50k sq ft).
