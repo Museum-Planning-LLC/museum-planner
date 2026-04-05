@@ -17,11 +17,14 @@ This **museum-planner** repo is the structured web app. **Methodology, sample re
 | **MVI article / narrative** | `consulting/misc/mvi-article.html` | |
 | **Museum School (static HTML demos)** | `consulting/museum-school/` | README lists GitHub Pages URLs; pages include **vitality** context fields. |
 | **Museums Everywhere / registry** | `consulting/museum-planning/` | Briefs, `tree-registry.md`, POC HTML. |
+| **US museum directory (large)** | `consulting/misc/museum-directory.html` (plus `museum-directory (1).html` … copies as you iterated) | **“30,000+ US Museums”** — search by name/city, stats bar, **CSV export** (`museum-directory-export.csv`). Aligns with peer / competitive context for MVI and local market work. **Live:** [museumplanning.github.io/museum-directory](https://museumplanning.github.io/museum-directory/) (also linked from `museum-school/README.md`). |
+| **30-city prospect list (MFI)** | `consulting/misc/MFI_Prospect_List_Racial_Reconciliation_Museums.html` | Document scoped as **30 Cities** — racial reconciliation / local history museum prospects (MFI / MVI framing in the copy). Separate from the 30k national directory; useful for **comparable markets** thinking. |
 
 ## How this repo connects
 
 - In the app, **Museum Vitality Index** stores **facility sq ft** and **Markdown notes** per project — aligned with cross-size benchmark thinking (e.g. 10k vs 50k sq ft).
 - When you refine copy, dimensions, or benchmark language, **pull from** the consulting folder; keep **client-specific** or **confidential** material out of this public repo unless cleared.
+- **Peer landscape** in the app’s **Local context & market** section pairs with the **directory** (who else is in the field) and, where relevant, **city-level prospect** work — same intellectual stack, different grain size (**national directory** vs **30-city list**).
 
 ## Git
 
